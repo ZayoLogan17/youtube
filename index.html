@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>MyTube</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <h1>
+
+        <a href="index.html" class="logo">
+            MyTube
+        </a>
+
+    </h1>
+
+    <input
+    type="text"
+    placeholder="Search videos..."
+    id="searchInput">
+
+    <div
+    style="
+    display:flex;
+    gap:10px;
+    align-items:center;
+    ">
+
+        <span id="username"></span>
+
+        <a href="login.html">
+
+            <button class="upload-btn">
+                Login
+            </button>
+
+        </a>
+
+        <a href="upload.html">
+
+            <button class="upload-btn">
+                Upload
+            </button>
+
+        </a>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <p> Home</p>
+
+        <p> Trending</p>
+
+        <p> Subscriptions</p>
+
+        <p> Library</p>
+
+        <p> History</p>
+
+    </aside>
+
+    <main class="content">
+
+        <h2>Recommended Videos</h2>
+
+        <div
+        class="videos"
+        id="videos"></div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+const user =
+    JSON.parse(
+        localStorage.getItem("user")
+    );
+
+if(user){
+
+    document.getElementById("username")
+        .textContent =
+        `Hello, ${user.username}`;
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Upload Video</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.upload-container{
+
+    padding:40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+    max-width:500px;
+
+    margin:auto;
+}
+
+input, textarea, button{
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+}
+
+button{
+
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="upload-container">
+
+<h1>Upload Video</h1>
+
+<input type="text"
+id="title"
+placeholder="Title">
+
+<textarea
+id="description"
+placeholder="Description"></textarea>
+
+<input type="file"
+id="videoFile">
+
+<input type="file"
+id="thumbFile">
+
+<button id="uploadBtn">
+
+Upload
+
+</button>
+
+</div>
+
+<script>
+
+const API = "http://3.144.146.141:8000";
+
+document
+.getElementById("uploadBtn")
+.addEventListener("click", async () => {
+
+    const title =
+        document.getElementById("title").value;
+
+    const description =
+        document.getElementById("description").value;
+
+    const videoFile =
+        document.getElementById("videoFile").files[0];
+
+    const thumbFile =
+        document.getElementById("thumbFile").files[0];
+
+    if(!videoFile || !thumbFile){
+
+        alert("Select files");
+
+        return;
+    }
+
+    const videoData = new FormData();
+
+    videoData.append("file", videoFile);
+
+    const videoResponse = await fetch(
+        `${API}/upload`,
+        {
+            method:"POST",
+            body:videoData
+        }
+    );
+
+    const videoResult =
+        await videoResponse.json();
+
+    const thumbData = new FormData();
+
+    thumbData.append("file", thumbFile);
+
+    const thumbResponse = await fetch(
+        `${API}/upload`,
+        {
+            method:"POST",
+            body:thumbData
+        }
+    );
+
+    const thumbResult =
+        await thumbResponse.json();
+
+    const payload = {
+
+        title:title,
+
+        description:description,
+
+        video_url:videoResult.url,
+
+        thumbnail_url:thumbResult.url,
+
+        user_id:1,
+
+        category_id:1
+    };
+
+    await fetch(`${API}/videos`, {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify(payload)
+
+    });
+
+    alert("Video uploaded");
+
+    window.location.href = "index.html";
+
+});
+
+</script>
+
+</body>
+</html>

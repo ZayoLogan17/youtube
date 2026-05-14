@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MyTube</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .login-container{
+            width:100%;
+            max-width:400px;
+            margin:100px auto;
+            background:#202020;
+            padding:30px;
+            border-radius:15px;
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        .login-container h1{
+            text-align:center;
+        }
+
+        .login-container input{
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            outline:none;
+        }
+
+        .login-container button{
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="login-container">
+
+    <h1>Login</h1>
+
+    <input type="email" id="email" placeholder="Email">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button id="loginBtn">
+        Login
+    </button>
+
+</div>
+
+<script>
+
+const API = "http://localhost:8000";
+
+const loginBtn = document.getElementById("loginBtn");
+
+loginBtn.addEventListener("click", async () => {
+
+    const email = document.getElementById("email").value;
+
+    const password = document.getElementById("password").value;
+
+    if(!email || !password){
+
+        alert("Complete all fields");
+
+        return;
+    }
+
+    try{
+
+        const response = await fetch(`${API}/login`, {
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body: JSON.stringify({
+                email,
+                password
+            })
+
+        });
+
+        const data = await response.json();
+
+        if(data.message === "Login success"){
+
+            localStorage.setItem(
+                "user",
+                JSON.stringify(data.user)
+            );
+
+            alert("Login success");
+
+            window.location.href = "index.html";
+
+        }else{
+
+            alert("Invalid credentials");
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+        alert("Server error");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
